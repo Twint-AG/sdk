@@ -319,8 +319,9 @@ release:
 [script]
 tag version:
     branch="$(git rev-parse --abbrev-ref HEAD)"
-    version_major="{{ version }}"
-    version_major="${version_major%%.*}"
+    version="{{ version }}"
+    version="${version#v}"
+    version_major="${version%%.*}"
     case "$branch" in
         develop)
             ;;
@@ -328,7 +329,7 @@ tag version:
             branch_major="${branch#develop-}"
             branch_major="${branch_major%.x}"
             if [ "$version_major" != "$branch_major" ]; then
-                echo "Refusing to tag {{ version }} from $branch: major version mismatch" >&2
+                echo "Refusing to tag $version from $branch: major version mismatch" >&2
                 exit 1
             fi
             ;;
@@ -340,8 +341,8 @@ tag version:
     git diff --exit-code
     git diff --exit-code --cached
     git pull origin "$branch"
-    sed -e "s@9.9.9-dev@{{ version }}@g" -i {{ base_dir }}/src/SdkVersion.php
-    GIT_COMMITTER_NAME="{{ release_bot_name }}" GIT_COMMITTER_EMAIL="{{ release_bot_email }}" GIT_AUTHOR_NAME="{{ release_bot_name }}" GIT_AUTHOR_EMAIL="{{ release_bot_email }}" git commit --no-gpg-sign -m "chore(release-management): bump to {{ version }}" {{ base_dir }}/src/SdkVersion.php
-    GIT_COMMITTER_NAME="{{ release_bot_name }}" GIT_COMMITTER_EMAIL="{{ release_bot_email }}" git tag --no-sign -a {{ version }} -m "chore(release-management): tag {{ version }}"
+    sed -e "s@9.9.9-dev@${version}@g" -i {{ base_dir }}/src/SdkVersion.php
+    GIT_COMMITTER_NAME="{{ release_bot_name }}" GIT_COMMITTER_EMAIL="{{ release_bot_email }}" GIT_AUTHOR_NAME="{{ release_bot_name }}" GIT_AUTHOR_EMAIL="{{ release_bot_email }}" git commit --no-gpg-sign -m "chore(release-management): bump to $version" {{ base_dir }}/src/SdkVersion.php
+    GIT_COMMITTER_NAME="{{ release_bot_name }}" GIT_COMMITTER_EMAIL="{{ release_bot_email }}" git tag --no-sign -a "$version" -m "chore(release-management): tag $version"
     git reset --hard HEAD^
-    [ -z "${DRY_RUN:-}" ] && git push origin {{ version }} || exit 0
+    [ -z "${DRY_RUN:-}" ] && git push origin "$version" || exit 0
