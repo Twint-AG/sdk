@@ -7,6 +7,22 @@ include:
   - remote: https://gitlab.com/renovate-bot/renovate-runner/-/raw/v19.111.4/templates/renovate.gitlab-ci.yml
   - remote: https://gitlab.com/renovate-bot/renovate-runner/-/raw/v19.111.4/templates/renovate-config-validator.gitlab-ci.yml
 
+# `build` and `build-serialized` are the first jobs in this file with `rules:`.
+# Every other job relies on the implicit `only: [branches, tags]`, which keeps it
+# out of merge request pipelines. A job with `rules:` has no such restriction, so
+# a merge request event created a detached pipeline that contained `build` alone.
+# Such a pipeline cannot resolve `needs: plan` and fails with "'build' job needs
+# 'plan' job, but it was not added to the pipeline".
+#
+# The branch pipeline already covers every merge request, and a second pipeline
+# per push would compete for the resource group below. Merge request pipelines are
+# therefore off for the whole file, which also covers the next job with `rules:`.
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      when: never
+    - when: always
+
 .base:
   interruptible: true
   before_script:
@@ -39,7 +55,48 @@ plan:
     reports:
       dotenv: .docker-env
 
-build:
+# The release lines and the Renovate branches share one resource group. Only one
+# downstream pipeline in that group runs at a time. The other pipelines wait.
+#
+# These branches compete for two resources, and both resources are global:
+#   - the d13-runner fleet
+#   - the real PAT sandbox, which the empirical lane calls
+# A resource group per branch does not help, because the resources are not per
+# branch. One shared resource group is necessary.
+#
+# For Renovate, concurrent pipelines are also waste. Renovate keeps two merge
+# requests open (see prConcurrentLimit in renovate.json). When the first merge
+# request merges, the second branch is behind its base branch. Renovate then
+# rebases the second branch, and CI runs the second branch again. The result of
+# the first run is lost.
+#
+# This configuration accepts one disadvantage: a merge to one release line can
+# wait for a pipeline on the other release line.
+#
+# The rule matches the release lines with a pattern. The rule does not list them.
+# A new release line, for example develop-3.x, is therefore covered immediately.
+# develop-2.x is the GitLab default branch. The scheduled Renovate pipeline runs
+# on develop-2.x. That pipeline gets the resource group before the branches that
+# Renovate creates. This order is correct. The old `develop` ref is not covered,
+# and no pipeline runs on it. Release v2 renamed `develop` to develop-2.x.
+.serialized-refs: &serialized-refs >-
+  $CI_COMMIT_REF_NAME =~ /^renovate\//
+  || $CI_COMMIT_REF_NAME =~ /^develop-\d+\.x$/
+
+# The trigger job holds the resource group while the job runs. Because of
+# strategy: depend, the trigger job runs until the downstream pipeline is
+# complete. Only the trigger job is in the resource group, so the `plan` and
+# `docs` jobs run immediately on every branch.
+#
+# An obsolete pipeline therefore holds the resource group until its child
+# pipeline is complete. Two events make a pipeline obsolete: Renovate rebases a
+# branch, or a second merge goes to a release line. `interruptible: true` on the
+# trigger job would let GitLab cancel it and free the group early, but trigger
+# jobs accept `interruptible` only from GitLab 16.8 on. git.nfq.asia runs
+# 14.0.5-ee and rejects the key: "jobs:build config contains unknown keys:
+# interruptible". Set it here once the instance is upgraded. The jobs of the
+# child pipeline are interruptible already (see `base` in ci/pipeline.jsonnet).
+.build:
   stage: build
   needs:
     - job: plan
@@ -49,6 +106,19 @@ build:
       - artifact: generated-pipeline.yml
         job: plan
     strategy: depend
+
+build:
+  extends: .build
+  rules:
+    - if: *serialized-refs
+      when: never
+    - when: always
+
+build-serialized:
+  extends: .build
+  resource_group: ci-full-matrix
+  rules:
+    - if: *serialized-refs
 
 docs:
   stage: build
