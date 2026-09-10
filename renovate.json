@@ -137,6 +137,11 @@
       "allowedVersions": "<2.1.0"
     },
     {
+      "description": "phpstan 2.2.13 spawns parallel workers with OPcache forced on (ProcessHelper::resolveWorkerIniEntries). OPcache serves cached files from shared memory, bypassing FileReadTrapStreamWrapper, so AutoloadSourceLocator really executes psl function files instead of only reading them: every worker dies with 'Cannot redeclare Psl\\Type\\string()'. See https://github.com/phpstan/phpstan/issues/15184 -- only 2.2.13 is excluded, so a fixed release is picked up on its own.",
+      "matchPackageNames": ["phpstan/phpstan"],
+      "allowedVersions": "!/^2\\.2\\.13$/"
+    },
+    {
       "matchDepTypes": [
         "require-dev"
       ],
