@@ -115,14 +115,13 @@ function fixMappings(string $file): array
     ], true)->assert($stubs);
 
     $stubs['mappings'] = array_map(
-        static fn (array $stub) => isset($stub['request']['bodyPatterns'])
-            ? [...$stub, ...[
-                'request' => [
-                    ...$stub['request'],
-                    'bodyPatterns' => array_map(fixBodyPatterns(...), $stub['request']['bodyPatterns']),
-                ],
-            ]]
-            : $stub,
+        static function (array $stub) {
+            if (isset($stub['request']['bodyPatterns'])) {
+                $stub['request']['bodyPatterns'] = array_map(fixBodyPatterns(...), $stub['request']['bodyPatterns']);
+            }
+
+            return $stub;
+        },
         $stubs['mappings']
     );
 

@@ -27,10 +27,14 @@ if (PHP_VERSION_ID < 80400 && !class_exists(Deprecated::class)) {
     #[Attribute(Attribute::TARGET_METHOD | Attribute::TARGET_FUNCTION | Attribute::TARGET_CLASS_CONSTANT)]
     final class Deprecated
     {
-        public function __construct(
-            public ?string $message = null,
-            public ?string $since = null
-        ) {
+        public ?string $message;
+
+        public ?string $since;
+
+        public function __construct(?string $message = null, ?string $since = null)
+        {
+            $this->message = $message;
+            $this->since = $since;
         }
     }
 }

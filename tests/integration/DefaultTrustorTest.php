@@ -74,8 +74,7 @@ final class DefaultTrustorTest extends CertificateIntegrationTest
     private static function invalidCertificateFixture(
         string $clockAdjustment,
         string $cert,
-        DateTimeImmutable $from,
-        DateTimeImmutable $to
+        DateTimeImmutable $from
     ): array {
         return [new MockClock(instance_of(DateTimeImmutable::class)->assert($from->modify($clockAdjustment))), $cert];
     }

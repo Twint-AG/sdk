@@ -84,7 +84,6 @@ function createTraverser(): NodeTraverser
 function readComposerJson(string $path): array
 {
     try {
-        // @phpstan-ignore-next-line return.type See https://github.com/php-standard-library/phpstan-extension/issues/16
         return shape(
             [
                 'autoload' => optional(

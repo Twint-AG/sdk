@@ -80,9 +80,9 @@ final class OpenSslErrorTest extends TestCase
         openssl_get_privatekey('invalid');
 
         $errorsBeforeFlushing = OpenSslError::flushOpenSslErrors();
-        self::assertNotEmpty($errorsBeforeFlushing);
+        self::assertNotCount(0, $errorsBeforeFlushing);
 
         $errorsAfterFlushing = OpenSslError::flushOpenSslErrors();
-        self::assertEmpty($errorsAfterFlushing);
+        self::assertCount(0, $errorsAfterFlushing);
     }
 }

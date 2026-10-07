@@ -27,7 +27,7 @@ use function Psl\Type\uint;
 abstract class CertificateIntegrationTest extends TestCase
 {
     /**
-     * @return array{non-empty-string, DateTimeImmutable, DateTimeImmutable}
+     * @return array{non-empty-string, DateTimeImmutable}
      */
     protected static function fakeCert(string $passphrase, string $country, string $org): array
     {
@@ -57,16 +57,10 @@ abstract class CertificateIntegrationTest extends TestCase
 
         $metadata = shape([
             'validFrom_time_t' => uint(),
-            'validTo_time_t' => uint(),
         ], true)
             ->assert(openssl_x509_parse($cert));
 
-        return [
-            non_empty_string()
-                ->assert($p12),
-            new DateTimeImmutable('@' . $metadata['validFrom_time_t']),
-            new DateTimeImmutable('@' . $metadata['validTo_time_t']),
-        ];
+        return [non_empty_string()->assert($p12), new DateTimeImmutable('@' . $metadata['validFrom_time_t'])];
     }
 
     final protected static function getPkcs12(): Pkcs12Certificate

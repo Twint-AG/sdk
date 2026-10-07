@@ -18,7 +18,12 @@ export TWINT_SDK_PHP_BASE_IMAGE := `cat "resources-dev/php/${TWINT_SDK_PHP_VERSI
 # Tools
 ecs := "php -d memory_limit=1G " + vendor_bin / "ecs"
 ecs_check := ecs + " check --no-progress-bar"
-phpstan := vendor_bin / "phpstan --memory-limit=1G --verbose"
+# Since 2.2.13 phpstan starts its parallel workers with OPcache forced on, which bypasses
+# its FileReadTrapStreamWrapper: the workers then execute psl's function files instead of
+# only reading them and die with "Cannot redeclare Psl\Type\string()". phpstan leaves
+# OPcache alone when opcache.file_cache_only is set, so the workers keep the image's
+# opcache.enable_cli=0. See https://github.com/phpstan/phpstan/issues/15184
+phpstan := "php -d opcache.file_cache_only=1 " + vendor_bin / "phpstan --memory-limit=1G --verbose"
 soap_cli := vendor_bin / "soap-client"
 soap_config := base_dir / "resources/config/soap.php"
 

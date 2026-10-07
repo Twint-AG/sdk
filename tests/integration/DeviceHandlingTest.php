@@ -170,7 +170,7 @@ final class DeviceHandlingTest extends IntegrationTest
 
             foreach ($schemes as $scheme) {
                 self::assertStringStartsWith('twint-issuer', $scheme->scheme());
-                self::assertNotEmpty($scheme->displayName());
+                self::assertNotSame('', $scheme->displayName());
             }
         });
     }

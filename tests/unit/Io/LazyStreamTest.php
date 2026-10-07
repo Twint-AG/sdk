@@ -22,7 +22,7 @@ final class LazyStreamTest extends TestCase
             ->expects(self::never())
             ->method('read');
 
-        $stream = new LazyStream($origStream);
+        self::assertInstanceOf(LazyStream::class, new LazyStream($origStream));
     }
 
     public function testLazyStreamIsInitializedExactlyOnce(): void

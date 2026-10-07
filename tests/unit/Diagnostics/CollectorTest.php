@@ -18,7 +18,7 @@ final class CollectorTest extends TestCase
     {
         $collector = Collector::withDefaults();
 
-        self::assertNotEmpty($collector->insights());
-        self::assertEmpty($collector->paths());
+        self::assertNotCount(0, $collector->insights());
+        self::assertCount(0, $collector->paths());
     }
 }

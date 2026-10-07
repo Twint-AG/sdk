@@ -107,7 +107,7 @@ final class FallbackToBundledCaTest extends IntegrationTest
                 new Clock()
             );
 
-            self::assertNotEmpty($pkcs12->pkcs8()->content());
+            self::assertNotSame('', $pkcs12->pkcs8()->content());
         });
     }
 
@@ -129,7 +129,7 @@ final class FallbackToBundledCaTest extends IntegrationTest
                 SystemEnvironment::get('TWINT_SDK_TEST_CERT_P12_PASSPHRASE')
             );
 
-            self::assertNotEmpty($pem->pkcs12()->content());
+            self::assertNotSame('', $pem->pkcs12()->content());
         });
     }
 
