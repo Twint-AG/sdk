@@ -85,7 +85,7 @@
         "roave/better-reflection": "^6.25.0",
         "symfony/finder": "^6.4.47",
         "nikic/php-parser": "^4.19.5 || ^5.6.2",
-        "symfony/filesystem": "^6.4.45",
+        "symfony/filesystem": "^6.4.48",
         "rregeer/phpunit-coverage-check": "0.3.1",
         "composer/semver": "^3.5.1",
         "maennchen/zipstream-php": "^3.1.1",
