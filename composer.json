@@ -87,7 +87,7 @@
         "nikic/php-parser": "^4.19.5 || ^5.6.2",
         "symfony/filesystem": "^6.4.48",
         "rregeer/phpunit-coverage-check": "0.3.1",
-        "composer/semver": "^3.5.1",
+        "composer/semver": "^3.5.2",
         "maennchen/zipstream-php": "^3.1.1",
         "phpstan/phpstan-phpunit": "2.1.1",
         "guzzlehttp/psr7": "^2.0 || ^3.0",
