@@ -74,7 +74,7 @@
         "laminas/laminas-code": "^4.16.0",
         "symfony/dotenv": "^6.4.45",
         "phpstan/phpstan": "2.3.1",
-        "symplify/easy-coding-standard": "13.3.9",
+        "symplify/easy-coding-standard": "13.3.11",
         "slevomat/coding-standard": "8.31.1",
         "phpstan/phpstan-strict-rules": "2.1.0",
         "php-standard-library/phpstan-extension": "2.0.4",
