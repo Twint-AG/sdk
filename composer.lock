@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b5d763fcf49d0442e78b4d968e66ddb6",
+    "content-hash": "63244601ab64e08d415cc6fc05dc1f4a",
     "packages": [
         {
             "name": "azjezz/psl",
@@ -8370,16 +8370,16 @@
         },
         {
             "name": "symplify/easy-coding-standard",
-            "version": "13.3.11",
+            "version": "13.3.12",
             "source": {
                 "type": "git",
                 "url": "https://github.com/ecsphp/ecs.git",
-                "reference": "3e1b33d0f8900ce8df7dfde518e832dc0b188462"
+                "reference": "712df94dba55ddda2a8f360a65c13fa3160f24b2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ecsphp/ecs/zipball/3e1b33d0f8900ce8df7dfde518e832dc0b188462",
-                "reference": "3e1b33d0f8900ce8df7dfde518e832dc0b188462",
+                "url": "https://api.github.com/repos/ecsphp/ecs/zipball/712df94dba55ddda2a8f360a65c13fa3160f24b2",
+                "reference": "712df94dba55ddda2a8f360a65c13fa3160f24b2",
                 "shasum": ""
             },
             "require": {
@@ -8412,9 +8412,10 @@
             ],
             "support": {
                 "issues": "https://github.com/ecsphp/ecs/issues",
-                "source": "https://github.com/ecsphp/ecs/tree/13.3.11"
+                "source": "https://github.com/ecsphp/ecs/tree/13.3.12"
             },
-            "time": "2026-10-26T13:16:42+00:00"
+            "time": "2026-10-29T14:53:28+00:00",
+            "published-time": "2026-10-29T14:53:58+00:00"
         },
         {
             "name": "theseer/tokenizer",
