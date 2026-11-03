@@ -1,1 +1,1 @@
-mirror.gcr.io/php:8.2.35-cli-bookworm@sha256:8bfff0e5249f2073504c335b9f7ae54bbe84c3bc9338bfc8d2a04e77d112360b
+public.ecr.aws/docker/library/php:8.2.35-cli-bookworm@sha256:8bfff0e5249f2073504c335b9f7ae54bbe84c3bc9338bfc8d2a04e77d112360b
