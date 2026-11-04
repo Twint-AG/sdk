@@ -19,8 +19,6 @@ use Twint\Sdk\Value\Version;
 #[CoversClass(Version::class)]
 final class VersionTest extends ValueTest
 {
-    protected bool $constNamesEqualsValues = false;
-
     /**
      * @return iterable<array{VersionId}>
      */
@@ -74,6 +72,12 @@ final class VersionTest extends ValueTest
 
         yield ['http://service.twint.ch/merchant/types/v8_6', $eightSix->soapNamespaceForMerchantTypes(...)];
         yield ['http://service.twint.ch/merchant/types/v8_5', $eightFive->soapNamespaceForMerchantTypes(...)];
+    }
+
+    #[Override]
+    protected function constNamesEqualsValues(): bool
+    {
+        return false;
     }
 
     /**

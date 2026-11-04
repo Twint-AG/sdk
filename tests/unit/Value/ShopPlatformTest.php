@@ -15,7 +15,11 @@ use Twint\Sdk\Value\ShopPlatform;
 #[CoversClass(ShopPlatform::class)]
 final class ShopPlatformTest extends ValueTest
 {
-    protected bool $constNamesEqualsValues = false;
+    #[Override]
+    protected function constNamesEqualsValues(): bool
+    {
+        return false;
+    }
 
     #[Override]
     protected function createValue(): object

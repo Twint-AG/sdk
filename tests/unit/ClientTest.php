@@ -139,7 +139,6 @@ final class ClientTest extends TestCase
         );
 
         $prop = (new ReflectionClass(Client::class))->getProperty('enrolledCashRegisters');
-        $prop->setAccessible(true);
         $prop->setValue($client, []);
 
         $this->expectException(ApiFailure::class);
@@ -189,7 +188,6 @@ final class ClientTest extends TestCase
         );
 
         $prop = (new ReflectionClass(Client::class))->getProperty('enrolledCashRegisters');
-        $prop->setAccessible(true);
         $prop->setValue($client, []);
 
         $client->startOrder(new UnfiledMerchantTransactionReference('ref'), Money::CHF(100));
@@ -237,7 +235,6 @@ final class ClientTest extends TestCase
         );
 
         $prop = (new ReflectionClass(Client::class))->getProperty('enrolledCashRegisters');
-        $prop->setAccessible(true);
         $prop->setValue($client, []);
 
         $client->startOrder(new UnfiledMerchantTransactionReference('ref'), Money::CHF(100));
@@ -266,7 +263,6 @@ final class ClientTest extends TestCase
         );
 
         $prop = (new ReflectionClass(Client::class))->getProperty('enrolledCashRegisters');
-        $prop->setAccessible(true);
         $prop->setValue($client, []);
 
 
@@ -320,7 +316,6 @@ final class ClientTest extends TestCase
     public function testEnrollmentIsRepeatedForDifferentEnvironments(): void
     {
         $prop = (new ReflectionClass(Client::class))->getProperty('enrolledCashRegisters');
-        $prop->setAccessible(true);
 
         $storeUuid = StoreUuid::fromString('3094877c-352c-4bed-b542-bb69c7c4608c');
 

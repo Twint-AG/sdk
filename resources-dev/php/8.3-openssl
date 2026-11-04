@@ -1,1 +1,1 @@
-mirror.gcr.io/php:8.3.30-cli-trixie@sha256:92ff31bbd049fd199bf3700719374e4594b2baa7324eefc459bda26d622c3ea9
+public.ecr.aws/docker/library/php:8.3.30-cli-trixie@sha256:92ff31bbd049fd199bf3700719374e4594b2baa7324eefc459bda26d622c3ea9

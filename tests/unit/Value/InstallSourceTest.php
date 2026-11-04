@@ -15,7 +15,11 @@ use Twint\Sdk\Value\InstallSource;
 #[CoversClass(InstallSource::class)]
 final class InstallSourceTest extends ValueTest
 {
-    protected bool $constNamesEqualsValues = false;
+    #[Override]
+    protected function constNamesEqualsValues(): bool
+    {
+        return false;
+    }
 
     #[Override]
     protected function createValue(): object

@@ -22,8 +22,6 @@ final class DetectedDeviceTest extends ValueTest
 
     private const ANDROID_USER_AGENT = 'Some Android UA';
 
-    protected bool $constNamesEqualsValues = false;
-
     /**
      * @return iterable<array{DetectedDevice, int, bool, bool, bool, bool}>
      */
@@ -34,6 +32,12 @@ final class DetectedDeviceTest extends ValueTest
             [DetectedDevice::IOS(self::IPHONE_USER_AGENT), DetectedDevice::IOS, true, true, false, false],
             [DetectedDevice::ANDROID(self::ANDROID_USER_AGENT), DetectedDevice::ANDROID, true, false, true, false],
         ];
+    }
+
+    #[Override]
+    protected function constNamesEqualsValues(): bool
+    {
+        return false;
     }
 
     #[Override]

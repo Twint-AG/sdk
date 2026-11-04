@@ -29,8 +29,6 @@ abstract class ValueTest extends TestCase
      */
     protected readonly object $value;
 
-    protected bool $constNamesEqualsValues = true;
-
     /**
      * @return iterable<string, array{string, string|int}>
      */
@@ -46,6 +44,11 @@ abstract class ValueTest extends TestCase
         foreach ($class->getConstants() as $name => $value) {
             yield $name => [$name, union(string(), int())->assert($value)];
         }
+    }
+
+    protected function constNamesEqualsValues(): bool
+    {
+        return true;
     }
 
     #[Override]
@@ -137,7 +140,7 @@ abstract class ValueTest extends TestCase
     {
         self::requireEnum();
 
-        if (!$this->constNamesEqualsValues) {
+        if (!$this->constNamesEqualsValues()) {
             self::markTestSkipped('Not applicable for this test');
         }
 
@@ -225,7 +228,6 @@ abstract class ValueTest extends TestCase
 
     private static function propertyToJsonValue(ReflectionProperty $property, JsonSerializable $value): mixed
     {
-        $property->setAccessible(true);
         $value = $property->getValue($value);
 
         while ($value instanceof JsonSerializable) {

@@ -98,7 +98,6 @@ final class InvocationRecordingClientTest extends IntegrationTest
     {
         self::retry(function () {
             $prop = (new ReflectionClass(Client::class))->getProperty('enrolledCashRegisters');
-            $prop->setAccessible(true);
             $prop->setValue(self::createClient(), []);
 
             try {
@@ -169,7 +168,6 @@ final class InvocationRecordingClientTest extends IntegrationTest
     {
         self::retry(function () {
             $prop = (new ReflectionClass(Client::class))->getProperty('enrolledCashRegisters');
-            $prop->setAccessible(true);
             $prop->setValue(self::createClient(), []);
 
             $transactionRef = self::createTransactionReference();
