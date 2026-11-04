@@ -10,6 +10,7 @@ use PhpParser\Node\Stmt\Namespace_;
 use PhpParser\Node\Stmt\Use_;
 use PhpParser\NodeFinder;
 use PhpParser\NodeTraverser;
+use PhpParser\NodeVisitor\CloningVisitor;
 use PhpParser\NodeVisitorAbstract;
 use function Psl\invariant;
 use function Psl\Type\instance_of;
@@ -83,7 +84,10 @@ final class DocumentationScopePrepender extends NodeVisitorAbstract
     #[Override]
     public function afterTraverse(array $nodes): array
     {
-        $combined = $this->prependNodes;
+        // Clone the prepend nodes so statements from one documentation file do not leak into the next
+        $cloner = new NodeTraverser();
+        $cloner->addVisitor(new CloningVisitor());
+        $combined = $cloner->traverse($this->prependNodes);
 
         non_empty_vec(instance_of(Node\Stmt::class))->assert($combined);
         instance_of(Namespace_::class)->assert($combined[0]);
