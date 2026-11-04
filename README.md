@@ -55,7 +55,8 @@ Place new WSDL and XSD files in `resources/wsdl` directory and run `just codegen
 
 ### Release
 Run `just tag <version>`, e.g. `just tag 1.0.0`, to create a new release tag. This will also push the tag to
-the remote repository and trigger synchronization with GitHub/Packagist.
+the remote repository and trigger synchronization with GitHub/Packagist. Releases are cut from the matching
+`develop-<major>.x` branch, which is published to the `<major>.x` branch on GitHub, e.g. `develop-1.x` to `1.x`.
 
 ### Multi-version PHP development
 The default PHP version for development is 8.1 but the SDK also supports 8.2, 8.3, 8.4, and 8.5. To switch the PHP version,

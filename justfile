@@ -306,15 +306,11 @@ release:
     chmod 400 "$TWINT_GITHUB_DEPLOY_KEY"
     ssh-keyscan {{ release_host }} >> ~/.ssh/known_hosts
     GIT_SSH_COMMAND="ssh -i $TWINT_GITHUB_DEPLOY_KEY" git push --force {{ release_repository }} "$CI_COMMIT_TAG":"$CI_COMMIT_TAG"
-    # latest must only track the highest release line: a 1.x patch cut after
-    # 2.0 exists must not clobber it. ls-remote instead of local tags because
-    # CI clones are shallow.
-    highest="$(git ls-remote --tags origin | awk -F/ '{print $NF}' | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n1)"
-    if [ "$CI_COMMIT_TAG" = "$highest" ]; then
-        GIT_SSH_COMMAND="ssh -i $TWINT_GITHUB_DEPLOY_KEY" git push --force {{ release_repository }} HEAD^:latest
-    else
-        echo "Not updating latest: $CI_COMMIT_TAG is not the highest release ($highest)"
-    fi
+    # Each release line gets its own branch (1.x, 2.x, ...). HEAD is the version bump commit the
+    # tag points to, HEAD^ the develop-<major>.x commit it was cut from. No --force: release lines
+    # only move forward, so a non-fast-forward push means the tag was cut from the wrong place.
+    version="${CI_COMMIT_TAG#v}"
+    GIT_SSH_COMMAND="ssh -i $TWINT_GITHUB_DEPLOY_KEY" git push {{ release_repository }} HEAD^:refs/heads/"${version%%.*}".x
 
 [script]
 tag version:
