@@ -13,12 +13,16 @@
 # slots. The REST API may delete protected branches, so do it here.
 #
 # "merged" is relative to the default branch, which is the only base branch
-# Renovate targets. Set DRY_RUN to list the branches without deleting them.
+# Renovate targets. GitLab does not report a branch as merged while its tip is
+# the default branch's HEAD, which is exactly the state a fast-forward merge
+# leaves behind, so such branches count as merged too. Set DRY_RUN to list the
+# branches without deleting them.
 
 set -euo pipefail
 
 : "${CI_API_V4_URL:?must be set}"
 : "${CI_PROJECT_ID:?must be set}"
+: "${CI_DEFAULT_BRANCH:?must be set}"
 : "${RENOVATE_TOKEN:?must be set}"
 
 prefix='renovate/'
@@ -32,6 +36,8 @@ uri() {
     jq --raw-output --null-input --arg value "$1" '$value | @uri'
 }
 
+head="$(api "${project_url}/repository/branches/$(uri "$CI_DEFAULT_BRANCH")" | jq --raw-output .commit.id)"
+
 merged=()
 page=1
 while :; do
@@ -39,8 +45,8 @@ while :; do
         --data-urlencode "search=${prefix}" --data "per_page=100" --data "page=${page}")"
     while IFS= read -r branch; do
         [ -n "$branch" ] && merged+=("$branch")
-    done < <(jq --raw-output --arg prefix "$prefix" \
-        '.[] | select((.name | startswith($prefix)) and .merged) | .name' <<<"$response")
+    done < <(jq --raw-output --arg prefix "$prefix" --arg head "$head" \
+        '.[] | select((.name | startswith($prefix)) and (.merged or .commit.id == $head)) | .name' <<<"$response")
     [ "$(jq length <<<"$response")" -lt 100 ] && break
     page=$((page + 1))
 done
