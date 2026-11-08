@@ -1,1 +1,1 @@
-public.ecr.aws/docker/library/php:8.5.12-cli-trixie@sha256:7e06a1ead42d3225c83569c2049fd343dc0587df09e8656dad551ecc115d046c
+public.ecr.aws/docker/library/php:8.5.12-cli-trixie@sha256:50956f094e90a716d43bea28087d447555ad80510e386ab8c9c10d8c70d781a9
