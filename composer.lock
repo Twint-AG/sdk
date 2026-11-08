@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "97dda86c0e74cea2ba3a8aee31909a17",
+    "content-hash": "904d5043907d594c0a305dbcd38963fa",
     "packages": [
         {
             "name": "azjezz/psl",
