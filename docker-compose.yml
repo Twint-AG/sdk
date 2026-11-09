@@ -20,7 +20,7 @@ services:
     entrypoint: [/docker-entrypoint.sh, --verbose]
 
   jsonnet:
-    image: akamai/jsonnet:v3.0.2@sha256:d0a59345828584f8961a0b4890b2bf4812c45021053e9827587bc8ccc316876f
+    image: akamai/jsonnet:v3.0.3@sha256:f193b9c798edfa811123c767ebda7d732e008d29c22e545da4c290af9c19e40d
     entrypoint: []
     working_dir: /src
     volumes:
