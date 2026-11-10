@@ -38,7 +38,7 @@ final class OrderTest extends ValueTest
     private const PAYMENT_URL = 'https://example.com/';
 
     /**
-     * @return iterable<string, array{bool, PairingStatus|null}>
+     * @return iterable<string, array{bool, ?PairingStatus}>
      */
     public static function getPairingRequiredCases(): iterable
     {

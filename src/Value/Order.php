@@ -9,10 +9,10 @@ use Twint\Sdk\Util\Comparison;
 use function Psl\Type\instance_of;
 
 /**
- * @template TPairingStatus of PairingStatus|null
- * @template TPairingToken of NumericPairingToken|null
- * @template TQrCode of QrCode|null
- * @template TPaymentUrl of PaymentUrl|null
+ * @template TPairingStatus of ?PairingStatus
+ * @template TPairingToken of ?NumericPairingToken
+ * @template TQrCode of ?QrCode
+ * @template TPaymentUrl of ?PaymentUrl
  * @template-implements Value<self<PairingStatus, TPairingToken, TQrCode, TPaymentUrl>>
  */
 final class Order implements Value
@@ -156,8 +156,8 @@ final class Order implements Value
      *     status: OrderStatus,
      *     transactionStatus: TransactionStatus,
      *     amount: Money,
-     *     pairingStatus: PairingStatus|null,
-     *     pairingToken: NumericPairingToken|null,
+     *     pairingStatus: ?PairingStatus,
+     *     pairingToken: ?NumericPairingToken,
      *     qrCode: TQrCode,
      *     paymentUrl: TPaymentUrl,
      * }

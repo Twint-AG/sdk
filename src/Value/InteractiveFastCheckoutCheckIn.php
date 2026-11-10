@@ -9,8 +9,8 @@ use Twint\Sdk\Util\Comparison;
 use function Psl\Type\instance_of;
 
 /**
- * @template TQrCode of QrCode|null
- * @template TPaymentUrl of PaymentUrl|null
+ * @template TQrCode of ?QrCode
+ * @template TPaymentUrl of ?PaymentUrl
  * @template-implements Value<self<TQrCode, TPaymentUrl>>
  */
 final class InteractiveFastCheckoutCheckIn implements Value, FastCheckoutState

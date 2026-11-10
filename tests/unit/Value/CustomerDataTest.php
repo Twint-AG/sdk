@@ -25,8 +25,8 @@ use function Psl\Dict\filter_nulls;
 final class CustomerDataTest extends ValueTest
 {
     /**
-     * @return iterable<array{array<string, Stringable|null>, int}>
-     * @return iterable<array{array<string, Stringable|null>, int}>
+     * @return iterable<array{array<string, ?Stringable>, int}>
+     * @return iterable<array{array<string, ?Stringable>, int}>
      */
     public static function getDictionaries(): iterable
     {
@@ -61,7 +61,7 @@ final class CustomerDataTest extends ValueTest
     }
 
     /**
-     * @param array<string, Stringable|null> $dict
+     * @param array<string, ?Stringable> $dict
      */
     #[DataProvider('getDictionaries')]
     public function testCreateFromDict(array $dict, int $count): void

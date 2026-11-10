@@ -19,7 +19,7 @@ use ZipStream\ZipStream;
 /**
  * @phpstan-type InsightValue = bool|float|int|string|list<bool>|list<float>|list<int>|list<string>
  * @phpstan-type Insight = array{non-empty-string, InsightValue}
- * @phpstan-type PathPredicate = pure-callable(non-empty-string): bool|null
+ * @phpstan-type PathPredicate = ?pure-callable(non-empty-string): bool
  * @phpstan-type PathEntry = array{non-empty-string, PathPredicate}
  */
 final class Collector

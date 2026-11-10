@@ -103,7 +103,7 @@ final class LoggingHttpClient implements ClientInterface
     }
 
     /**
-     * @param array<string, scalar|null> $outcome
+     * @param array<string, ?scalar> $outcome
      */
     private function append(RequestInterface $request, array $outcome): void
     {
