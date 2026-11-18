@@ -63,8 +63,19 @@ local base = {
   interruptible: true,
   before_script: ['set -euo pipefail'],
   tags: ['d13-runner'],
-  // Spot workers (twint-runner-asg) can be reclaimed mid-job: retry infrastructure failures.
-  retry: { max: 2, when: ['runner_system_failure', 'stuck_or_timeout_failure', 'scheduler_failure', 'runner_external_dependency_failure'] },
+  // Spot workers (twint-runner-asg) can be reclaimed mid-job and sometimes fail to pull
+  // the job image: retry infrastructure failures. Keep in sync with .gitlab-ci.yml.
+  retry: { max: 2, when: [
+    'runner_system_failure',
+    'runner_interrupted',
+    'runner_external_dependency_failure',
+    'runner_configuration_error',
+    'scheduler_failure',
+    'stuck_pending_with_matching_runners',
+    'stuck_pending_no_matching_runners',
+    'no_updates_running',
+    'no_updates_canceling',
+  ] },
 };
 
 local wiremockService = [{
