@@ -113,7 +113,10 @@ local testJob(php, ssl, dep) = phpJob(php, ssl, dep, 'test') + fixtures(ssl) + {
   artifacts: {
     reports: {
       junit: 'build/junit.xml',
-      cobertura: 'build/coverage/cobertura.xml',
+      coverage_report: {
+        coverage_format: 'cobertura',
+        path: 'build/coverage/cobertura.xml',
+      },
     },
   },
 };
