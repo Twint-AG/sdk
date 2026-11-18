@@ -64,7 +64,7 @@ local base = {
   before_script: ['set -euo pipefail'],
   tags: ['d13-runner'],
   // Spot workers (twint-runner-asg) can be reclaimed mid-job: retry infrastructure failures.
-  retry: { max: 2, when: ['runner_system_failure', 'stuck_or_timeout_failure', 'scheduler_failure'] },
+  retry: { max: 2, when: ['runner_system_failure', 'stuck_or_timeout_failure', 'scheduler_failure', 'runner_external_dependency_failure'] },
 };
 
 local wiremockService = [{
