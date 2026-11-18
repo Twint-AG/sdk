@@ -22,9 +22,12 @@ use Twint\Sdk\Client;
 use Twint\Sdk\Exception\ApiFailure;
 use Twint\Sdk\Exception\CancellationFailed;
 use Twint\Sdk\Generated\Type\CodeValueType;
+use Twint\Sdk\Generated\Type\CurrencyAmountType;
 use Twint\Sdk\Generated\Type\EnrollCashRegisterRequestElement;
 use Twint\Sdk\Generated\Type\EnrollCashRegisterResponseType;
+use Twint\Sdk\Generated\Type\MonitorOrderResponseType;
 use Twint\Sdk\Generated\Type\OrderStatusType;
+use Twint\Sdk\Generated\Type\OrderType;
 use Twint\Sdk\Generated\Type\StartOrderRequestElement;
 use Twint\Sdk\Generated\Type\StartOrderResponseType;
 use Twint\Sdk\Io\FileWriter;
@@ -44,6 +47,7 @@ use Twint\Sdk\Value\PairingUuid;
 use Twint\Sdk\Value\PrefixedCashRegisterId;
 use Twint\Sdk\Value\ShippingMethods;
 use Twint\Sdk\Value\StoreUuid;
+use Twint\Sdk\Value\TransactionStatus;
 use Twint\Sdk\Value\UnfiledMerchantTransactionReference;
 use Twint\Sdk\Value\Version;
 use function Psl\Type\instance_of;
@@ -118,6 +122,15 @@ final class ClientTest extends TestCase
             . '"extras":{"code":"AB12CD"},"referer_app_link":{"target_url":"","url":"",'
             . '"app_name":"EXTERNAL_WEB_BROWSER"},"version":"6.0"}',
         ];
+    }
+
+    /**
+     * @return iterable<string, array{string, TransactionStatus}>
+     */
+    public static function getFailureReasons(): iterable
+    {
+        yield 'Insufficient balance' => ['ISSUER_ABORT', TransactionStatus::ISSUER_ABORT];
+        yield 'Reason unknown to the SDK' => ['SOME_FUTURE_REASON', TransactionStatus::UNKNOWN];
     }
 
     /**
@@ -400,6 +413,47 @@ final class ClientTest extends TestCase
         $productionClient->startOrder(new UnfiledMerchantTransactionReference('ref'), Money::CHF(100));
 
         self::assertTrue($productionEnrollCalled, 'Expected EnrollCashRegister to be called for PRODUCTION client');
+    }
+
+    #[DataProvider('getFailureReasons')]
+    public function testMonitorOrderToleratesFailureReasons(string $reason, TransactionStatus $expected): void
+    {
+        $engine = $this->createMock(Engine::class);
+        $engine
+            ->method('request')
+            ->willReturnCallback(static function (string $method) use ($reason) {
+                return match ($method) {
+                    'EnrollCashRegister' => new EnrollCashRegisterResponseType(),
+                    'MonitorOrder' => (new MonitorOrderResponseType())
+                        ->withOrder(
+                            (new OrderType())
+                                ->withUuid('00000000-0000-0000-0000-000000000000')
+                                ->withMerchantTransactionReference('ref')
+                                ->withStatus(
+                                    (new OrderStatusType())
+                                        ->withStatus((new CodeValueType())->with_('FAILURE')->withCode(3))
+                                        ->withReason((new CodeValueType())->with_($reason)->withCode(0))
+                                )
+                                ->withRequestedAmount((new CurrencyAmountType())->withAmount(1.0)->withCurrency('CHF'))
+                        )
+                        ->withPairingStatus('NO_PAIRING'),
+                    default => null,
+                };
+            });
+
+        $client = new Client(
+            CertificateContainer::fromPem(new Pkcs8Certificate(new InMemoryStream('cert'), 'pass')),
+            StoreUuid::fromString('3094877c-352c-4bed-b542-bb69c7c4608c'),
+            Version::LATEST,
+            Environment::TESTING,
+            new TemporaryFileWriter(),
+            static fn () => $engine,
+        );
+
+        $order = $client->monitorOrder(new FiledMerchantTransactionReference('ref'));
+
+        self::assertTrue($order->isFailure());
+        self::assertSame($expected, $order->transactionStatus());
     }
 
     private static function createOrderSoapResponse(): StartOrderResponseType

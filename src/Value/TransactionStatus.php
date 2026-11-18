@@ -25,4 +25,16 @@ enum TransactionStatus: string
     case CUSTOMER_ABORT = 'CUSTOMER_ABORT';
 
     case CLIENT_ABORT = 'CLIENT_ABORT';
+
+    case ISSUER_ABORT = 'ISSUER_ABORT';
+
+    /**
+     * Reason reported by the API that this SDK version does not know yet
+     */
+    case UNKNOWN = 'UNKNOWN';
+
+    public static function fromReason(string $reason): self
+    {
+        return self::tryFrom($reason) ?? self::UNKNOWN;
+    }
 }

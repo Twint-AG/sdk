@@ -231,7 +231,7 @@ final class Client implements CoreCapabilities
             $orderId = OrderId::fromString($response->getOrderUuid());
             $filedMerchantTransactionReference = new FiledMerchantTransactionReference((string) $orderReference);
             $orderStatus = OrderStatus::from($response->getOrderStatus()->getStatus()->get_());
-            $transactionStatus = TransactionStatus::from($response->getOrderStatus()->getReason()->get_());
+            $transactionStatus = TransactionStatus::fromReason($response->getOrderStatus()->getReason()->get_());
             $pairingStatus = PairingStatus::from($response->getPairingStatus());
             $pairingToken = new NumericPairingToken(uint()->assert($response->getToken()));
 
@@ -292,7 +292,7 @@ final class Client implements CoreCapabilities
                         ->assert($response->getOrder()->getMerchantTransactionReference())
                 ),
                 OrderStatus::from($response->getOrder()->getStatus()->getStatus()->get_()),
-                TransactionStatus::from($response->getOrder()->getStatus()->getReason()->get_()),
+                TransactionStatus::fromReason($response->getOrder()->getStatus()->getReason()->get_()),
                 new Money(
                     Currency::from($response->getOrder()->getRequestedAmount()->getCurrency()),
                     $response->getOrder()
@@ -334,7 +334,7 @@ final class Client implements CoreCapabilities
                         ->assert($response->getOrder()->getMerchantTransactionReference())
                 ),
                 OrderStatus::from($response->getOrder()->getStatus()->getStatus()->get_()),
-                TransactionStatus::from($response->getOrder()->getStatus()->getReason()->get_()),
+                TransactionStatus::fromReason($response->getOrder()->getStatus()->getReason()->get_()),
                 new Money(
                     Currency::from($response->getOrder()->getRequestedAmount()->getCurrency()),
                     $response->getOrder()
@@ -382,7 +382,7 @@ final class Client implements CoreCapabilities
                         ->assert($response->getOrder()->getMerchantTransactionReference())
                 ),
                 OrderStatus::from($response->getOrder()->getStatus()->getStatus()->get_()),
-                TransactionStatus::from($response->getOrder()->getStatus()->getReason()->get_()),
+                TransactionStatus::fromReason($response->getOrder()->getStatus()->getReason()->get_()),
                 new Money(
                     Currency::from($response->getOrder()->getRequestedAmount()->getCurrency()),
                     $response->getOrder()
@@ -446,7 +446,7 @@ final class Client implements CoreCapabilities
                 OrderId::fromString($response->getOrderUuid()),
                 new FiledMerchantTransactionReference((string) $reversalReference),
                 OrderStatus::from($response->getOrderStatus()->getStatus()->get_()),
-                TransactionStatus::from($response->getOrderStatus()->getReason()->get_()),
+                TransactionStatus::fromReason($response->getOrderStatus()->getReason()->get_()),
                 $reversalAmount
             );
         } catch (SoapException | ValueError | TypeError $e) {
@@ -674,7 +674,7 @@ final class Client implements CoreCapabilities
                 OrderId::fromString($response->getOrderUuid()),
                 new FiledMerchantTransactionReference((string) $orderReference),
                 OrderStatus::from($response->getOrderStatus()->getStatus()->get_()),
-                TransactionStatus::from($response->getOrderStatus()->getReason()->get_()),
+                TransactionStatus::fromReason($response->getOrderStatus()->getReason()->get_()),
                 $requestedAmount,
                 PairingStatus::from($response->getPairingStatus()),
                 null,
@@ -729,7 +729,7 @@ final class Client implements CoreCapabilities
                 OrderId::fromString($response->getOrderUuid()),
                 new FiledMerchantTransactionReference((string) $orderReference),
                 OrderStatus::from($response->getOrderStatus()->getStatus()->get_()),
-                TransactionStatus::from($response->getOrderStatus()->getReason()->get_()),
+                TransactionStatus::fromReason($response->getOrderStatus()->getReason()->get_()),
                 $requestedAmount,
                 PairingStatus::from($response->getPairingStatus()),
                 null,

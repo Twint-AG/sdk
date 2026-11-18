@@ -27,6 +27,21 @@ final class TransactionStatusTest extends TestCase
         self::assertSame(TransactionStatus::ORDER_OK, TransactionStatus::from('ORDER_OK'));
     }
 
+    public function testCreateFromIssuerAbortReason(): void
+    {
+        self::assertSame(TransactionStatus::ISSUER_ABORT, TransactionStatus::fromReason('ISSUER_ABORT'));
+    }
+
+    public function testCreateFromKnownReason(): void
+    {
+        self::assertSame(TransactionStatus::CUSTOMER_ABORT, TransactionStatus::fromReason('CUSTOMER_ABORT'));
+    }
+
+    public function testUnknownReasonDoesNotThrow(): void
+    {
+        self::assertSame(TransactionStatus::UNKNOWN, TransactionStatus::fromReason('SOME_FUTURE_REASON'));
+    }
+
     public function testJsonSerialize(): void
     {
         self::assertJsonStringEqualsJsonString(
