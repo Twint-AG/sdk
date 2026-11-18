@@ -4,7 +4,7 @@
 // orchestration shouldn't invalidate the image cache.
 function(php, ssl, imageTag, base) base {
   stage: 'build',
-  image: 'quay.io/podman/stable:v6.1.3-immutable@sha256:4cc31850c189386faca95d72988fe9573b3df06360cb65aea3ff5b17a04d0454',
+  image: 'quay.io/podman/stable:v6.2-immutable@sha256:e0da0a3aba6b332587c693dc206efa2dd2888dde286c280ef852cbad72c0e701',
   variables: {
     PHP_VERSION: php,
     TWINT_SDK_PHP_CURL_SSL_ENGINE: ssl,
